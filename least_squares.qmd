@@ -673,7 +673,7 @@ Leverage values have three key properties:
 
 The third property follows because leverages are the diagonal entries of $\mb{P}_{\Xmat}$, which sum to $\text{tr}(\mb{P}_{\Xmat}) = k+1$. So the average leverage is always $(k+1)/n$, which makes $2(k+1)/n$ a natural benchmark for "high" leverage. 
 
-### Outliers and leave-one-out regression
+### Outliers and leave-one-out regression {#sec-outliers}
 
 In the context of OLS, an **outlier** is an observation with a large prediction error for a particular OLS specification. @fig-outlier shows an example of an outlier. The outlier point here is at $(\overline{X}, 7)$ and so has leverage $h_{ii} = 1/n \approx 0.01$.
 

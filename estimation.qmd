@@ -722,7 +722,7 @@ $$
 \widehat{\V}[\widehat{\tau}] &= \frac{S^2_1}{n_1} + \frac{S^2_0}{n_0} \\
 \widehat{\se}[\widehat{\tau}] &= \sqrt{\frac{S^2_1}{n_1} + \frac{S^2_0}{n_0}}
 \end{aligned}
-$$
+$$ {#eq-diff-in-means-se}
 Here, we have abused notation slightly by using subscripts for the treatment/control labels instead of sample size: $S^2_1$ is the sample variance in the treatment group, not sample variance with $n = 1$. Conditional on the observed treatment assignment, $\mathbf{D}$, remember that the treated and control groups are just iid samples from a distribution and so we know that the sample variances are unbiased, $\E[S^2_d \mid \mathbf{D}] = \sigma^2_d$, which implies that $\widehat{\V}[\widehat{\tau}]$ is also unbiased for $\V[\widehat{\tau} \mid \mathbf{D}]$, conditional on $\mathbf{D}$. Note that $\E[\widehat\tau\mid\mathbf D]=\tau$ does not depend on the treatment assignment, which implies that $\widehat{\V}[\widehat{\tau}]$ is unbiased for the unconditional variance, $\V[\widehat{\tau}]$, as well. 
 
 Much like the standard error estimator for the mean, $\widehat{\se}[\widehat{\tau}]$ will be slightly biased downward. @sec-asymptotics will show us why these types of estimators will still work well in large samples. 
