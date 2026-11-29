@@ -227,11 +227,11 @@ The final result we can derive for the linear CEF under the homoskedasticity ass
 
 ::: {#thm-gauss-markov}
 
-Let $\widetilde{\bfbeta} = \mb{AY}$ be a linear and unbiased estimator for $\bfbeta$. Under the linear CEF model with homoskedastic errors, 
+Let $\widetilde{\bfbeta} = \mb{AY}$ be a linear and unbiased estimator for $\bfbeta$, where $\mb{A}$ can depend on $\Xmat$ but not $\mb{Y}$. Under the linear CEF model with homoskedastic errors, 
 $$
 \V[\widetilde{\bfbeta}\mid \Xmat] \geq \V[\bhat \mid \Xmat],
 $$
-where the matrix inequality $\mb{A} \geq \mb{C}$ is defined as $\mb{A} - \mb{C}$ is positive semidefinite. 
+where the matrix inequality $\mb{C} \geq \mb{D}$ is defined as $\mb{C} - \mb{D}$ is positive semidefinite. 
 :::
 
 ::: {.proof}
@@ -269,11 +269,13 @@ The first equality comes from the properties of covariance matrices, the second 
 
 :::
 
-In this proof, we saw that the competing estimator had variance $\sigma^2\left(\left(\Xmat'\Xmat\right)^{-1} + \mb{BB}'\right)$ which we argued was "no smaller than 0" in the matrix sense, which is also called positive semidefinite. What does this mean practically? Suppose we are interested in some linear combiation of the estimates, $\mb{a}'\bhat$. The variance of the this linear combination would be $\V[\mb{a}'\bhat \mid \Xmat] = \mb{a}'\V[\bhat \mid \Xmat]\mb{a}$ (which is a single scalar number), with a similar expression for $\widetilde{\bfbeta}$.  Because $\V[\bhat \mid \Xmat] - \V[\widetilde{\bfbeta} \mid \Xmat]$ is positive semidefinite, we have
+In this proof, we saw that the competing estimator had variance $\sigma^2\left(\left(\Xmat'\Xmat\right)^{-1} + \mb{BB}'\right)$ which we argued was "no smaller than 0" in the matrix sense, which is also called positive semidefinite. What does this mean practically? Suppose we are interested in some linear combiation of the estimates, $\mb{a}'\bhat$. The variance of the this linear combination would be $\V[\mb{a}'\bhat \mid \Xmat] = \mb{a}'\V[\bhat \mid \Xmat]\mb{a}$ (which is a single scalar number), with a similar expression for $\widetilde{\bfbeta}$.  Because $\V[\widetilde{\bfbeta} \mid \Xmat] - \V[\bhat \mid \Xmat]$ is positive semidefinite, we have
 $$
-\V[\mb{a}'\bhat \mid \Xmat] - \V[\mb{a}'\bhat \mid \Xmat] = \mb{a}'\V[\bhat \mid \Xmat]\mb{a} - \mb{a}'\V[\widetilde{\bfbeta} \mid \Xmat]\mb{a} = \mb{a}'(\V[\bhat \mid \Xmat] - \V[\widetilde{\bfbeta} \mid \Xmat])\mb{a} \geq 0.
+\begin{aligned}
+\V[\mb{a}'\widetilde{\bfbeta} \mid \Xmat] - \V[\mb{a}'\bhat \mid \Xmat] &= \mb{a}'\V[\widetilde{\bfbeta} \mid \Xmat]\mb{a} - \mb{a}'\V[\bhat \mid \Xmat]\mb{a} \\ & = \mb{a}'(\V[\widetilde{\bfbeta} \mid \Xmat] - \V[\bhat \mid \Xmat])\mb{a} \geq 0.
+\end{aligned}
 $$
-Thus, the variance of any linear combination of the coefficients for any linear, unbiased estimator cannot be lower than the same variance for OLS. These linear combinations include selecting a single coefficient, meaning the variances of the individual parameters will for $\bhat$ cannot be larger than for $\widetilde{\bfbeta}$.
+Thus, the variance of any linear combination of the coefficients for any linear, unbiased estimator cannot be lower than the same variance for OLS. These linear combinations include selecting a single coefficient, meaning the variance of each individual coefficients under OLS is no larger than than under $\widetilde{\bfbeta}$.
 
 Many textbooks cite the Gauss-Markov theorem as a critical advantage of OLS over other methods, but recognizing its limitations is essential. It requires linearity and homoskedastic error assumptions, and these can be false in many applications. 
 
@@ -332,7 +334,7 @@ $$
   &= \left( \frac{1}{n} \Xmat'\Xmat \right)^{-1} \left( \frac{1}{n} \sum_{i=1}^n\widehat{e}_i^2\X_i\X_i' \right) \left( \frac{1}{n} \Xmat'\Xmat \right)^{-1},
 \end{aligned}
 $$ {#eq-hc0}
-which by the continuous mapping theorem is consistent, $\widehat{\mb{V}}_{\bfbeta} \inprob \mb{V}_{\bfbeta}$. This estimator is sometimes called the **robust variance estimator** or, more accurately, the **heteroskedasticity-consistent (HC) variance estimator**. 
+which by the continuous mapping theorem is consistent, $\widehat{\mb{V}}_{\bfbeta} \inprob \mb{V}_{\bfbeta}$. This estimator is sometimes called the **robust variance estimator** or, more accurately, the **heteroskedasticity-consistent (HC) variance estimator**. This estimator is also sometimes called the Eicker-Huber-White (EHW) variance estimator after three of the major contributors to the development of the estimator [@Eic67; @Hub67; @Whi80].
 
 
 [^omega]: The convergence of $\widehat{\Omega}$ is more subtle than the others because we plugging in the residuals in for the true errors. See @Hansen22b, Ch. 7 for a discussion of the multiple ways to establish this result.
@@ -351,7 +353,7 @@ only depends on the unknown parameters through $\sigma^2 = \E[e_i^2]$, the condi
 
 The following theorem shows that inflating the residual variance slightly provides a variance estimator that is unbiased for the conditional sampling variance under homoskedasticity. 
 
-::: {#thm-homoskedasticity}
+::: {#thm-sigma2-unbiased}
 
 Under @cnj-linear-regression-model and @cnj-homoskedasticity, the he variance estimator 
 $$
@@ -399,7 +401,7 @@ Focusing on the asymptotic properties, how do these two estimators, $\widehat{\m
 
 Above, we have justified the HC variance estimator $\widehat{\mb{V}}_{\bfbeta}$ under large-sample approximations, but @eq-hc0 looks very similar to the exact conditional variance of $\bhat$ under a linear CEF in @eq-ols-variance with $\widehat{e}_i^2$ replacing $\sigma^2_i = \E[e_i^2 \mid \Xmat]$. Unfortunately, the linear regression model does not help to justify any further finite-sample properties of $\widehat{\mb{V}}_{\bfbeta}$ (such as unbiasedness) without more structure on the problem. Thus, for the general heteroskedastic case, we will usually rely on asymptotic justification, and so it is very important to assess the performance of these variance estimators in finite samples. 
 
-One place where $\widehat{\mb{V}}_{\bfbeta}$ tends to have poor finite-sample performance is in replacing the errors with the residuals in $\widehat{\mb{\Omega}} = \tfrac{1}{n} \sum_{i=1}^n \widehat{e}_i^2 \X_i\X_i'$. As we saw in the homoskedastic case, the variance of the residuals is lower than the variance of the errors. This issue has led to several adjustments to this core variance estimator---often referred to as HC0 in this context---to improve the finite-sample performance. @MacWhi85 formalized these different approaches. 
+One place where $\widehat{\mb{V}}_{\bfbeta}$ tends to have poor finite-sample performance is in replacing the errors with the residuals in $\widehat{\mb{\Omega}} = \tfrac{1}{n} \sum_{i=1}^n \widehat{e}_i^2 \X_i\X_i'$. As we saw in the homoskedastic case, the variance of the residuals is lower than the variance of the errors. This issue has led to several adjustments to this core variance estimator---often referred to as HC0 in this context---to improve the finite-sample performance. @MacWhi85 systematized these different approaches. 
 
 The simplest adjusted estimator, called the **HC1 variance estimator**, simply inflates the variance estimator by a function of the degrees of freedom,
 $$
@@ -409,7 +411,9 @@ with
 $$
 \widehat{\mb{V}}^1_{\bfbeta} = \widehat{\mb{Q}}_{\X\X}^{-1}\widehat{\mb{\Omega}}_1\widehat{\mb{Q}}_{\X\X}^{-1}.
 $$
-This approach has a very similar flavor to how we approached the residual standard errors under homoskedasticity. Another estimator is motivated by the fact we showed above: under homoskedasticity, $\E[\widehat{e}_i^2 \mid \Xmat] = (1 - h_{ii})\sigma^2$. The **HC2 variance estimator** is
+This approach has a very similar flavor to how we approached the residual standard errors under homoskedasticity. 
+
+Another estimator is motivated by the fact we showed above: under homoskedasticity, $\E[\widehat{e}_i^2 \mid \Xmat] = (1 - h_{ii})\sigma^2$. The **HC2 variance estimator** is
 $$
 \widehat{\mb{V}}^2_{\bfbeta} = \widehat{\mb{Q}}_{\X\X}^{-1}\left(\frac{1}{n} \sum_{i=1}^n \frac{\widehat{e}_i^2}{1 - h_{ii}} \X_i\X_i'\right)\widehat{\mb{Q}}_{\X\X}^{-1},
 $$
@@ -417,19 +421,27 @@ where
 $$
 \widehat{\mb{\Omega}}_{1} = \frac{1}{n} \sum_{i=1}^n \frac{\widehat{e}_i^2}{1 - h_{ii}} \X_i\X_i'.
 $$
+Under homoskedasticity, $\E[e_i^2 / (1 - h_{ii}) \mid \Xmat] = \sigma^2$, so HC2 is exactly unbiased in this setting while remaining consistent if the errors are actually heteroskedastic. 
 
 Finally, we can also replace the errors with the leave-one-out (LOO) residuals from @sec-outliers, $\ddot{e}_i = \widehat{e}_i / (1 - h_{ii})$, which is the prediction error for unit $i$ when fitting the model without unit $i$. This approach motivates the **HC3 variance estimator**, 
 $$
 \widehat{\mb{V}}^3_{\bfbeta} = \widehat{\mb{Q}}_{\X\X}^{-1}\left(\frac{1}{n} \sum_{i=1}^n \left(\frac{\widehat{e}_i}{1 - h_{ii}}\right)^2 \X_i\X_i'\right)\widehat{\mb{Q}}_{\X\X}^{-1}.
 $$
-
+No matter which of the HC0 through HC3 variance estimators, we can obtain estimated standard errors by dividing by $n$ and taking the square root of the diagonal entries. 
 
 Given that $h_{ii} < 1$, we can see that $(\widehat{e}_i / (1 - h_{ii}))^2 > \widehat{e}_i^2 / (1 - h_{ii}) > \widehat{e}_i^2$ which implies we can order the standard errors from these estimators from smallest to largest as HC0, HC2, then HC3 (HC1 will always be larger than HC0 but cannot be consistently ordered against the others).
 
-It is possible, though beyond the scope of the book to show that all of the HC variance estimators are consistent for $\mb{V}_{\bfbeta}$ so choosing among them depends more on finite-sample performance. The HC2 estimator has a very nice property: under a regression with a single binary covariates, it will produce the exact same standard error estimates as @eq-diff-in-means-se in the discussion of difference-in-means in @sec-model-rct. Thus, HC2 will be an unbiased variance estimator in the single binary regressor, though this does not extend to more general settings. 
+It is possible, though beyond the scope of the book to show that all of the HC variance estimators are consistent for $\mb{V}_{\bfbeta}$ so choosing among them depends more on finite-sample performance. The HC2 estimator has a very nice property: under a regression with a single binary covariates, it will produce the exact same standard error estimates as @eq-diff-in-means-se in the discussion of difference-in-means in @sec-model-rct. Thus, HC2 variance estimator is also unbiased under arbitrary heteroskedasticity in this special case, though this does not extend to more general settings. 
 
+HC3 overstates the variance on average [@Hansen22b, p. 116]. In spite of this, some studies have found that HC3 tends to perfomance the best of these in terms of coming closest to nominal rejection rates when the null hypothesis is true [@MacWhi85; @LonErv00], though it can still reject true nulls more often than the nominal rate in situations with high leverage [@Cri04]. Other studies show that HC2 with a degree-of-freedom correction for the $t$-test $p$-values and confidence interval critival values improve its small-sample performance considerably [@ImbKol16]. For moderate sample sizes, both HC2 and HC3 are reasonable choices. Finally, some authors have argued that large difference between HC standard errors and homoskedastic standard errors should inspire researchers to improve possible model misspecification [@KinRob15].
 
-Some studies have found that HC3 tends to perfomance the best of these in terms of coming closest to nominal rejection rates when the null hypothesis is true [@MacWhi85, @LonErv00]. This performance comes at a cost of being slightly conservative. Other studies show that HC2 with a degree-of-freedom correction for the $t$-test $p$-values and confidence interval critival values improve its small-sample performance considerably [@ImbKol16]. For moderate sample sizes, both HC2 and HC3 are reasonable choices. 
+::: {.callout-note}
+
+## HC0 through HC3 in statistical software
+
+As mentioned above, the default output from statistical software like `reg` in STATA and `lm()` in R will report homoskedastic standard errors. In STATA, one can add `, robust` to a regression call to obtain HC1 standard errors. In R, the function `sandwich::vcovHC()` defaults to providing HC3 and `estimatr::lm_robust()` defaults to HC2, though both can return any of the HC options covered above. 
+
+:::
 
 
 
@@ -589,7 +601,9 @@ The Wald statistic is not a common test provided by standard statistical softwar
 $$ 
 F = \frac{W^{\texttt{lm}}}{q},
 $$
-where $W^{\texttt{lm}}$ is the Wald statistic with $\widehat{\mb{V}}^{\texttt{lm}}_{\bfbeta}$ in place of $\widehat{\mb{V}}_{\bfbeta}$. The p-values reported for such tests use the $F_{q,n-k-1}$ distribution because this is the exact distribution of the $F$ statistic when the errors are (a) homoskedastic and (b) normally distributed. When these assumptions do not hold, the $F$ distribution has no justification in statistical theory, but it is slightly more conservative than the $\chi^2_q$ distribution, and the inferences from the $F$ statistic will converge to those from the $\chi^2_q$ distribution as $n\to\infty$ under homoskedasticity. So it might be justified as an *ad hoc* small-sample adjustment to the Wald test (again, under homoskedasticity). For example, if we used the $F_{q,n-k-1}$ with the interaction example where $q=2$ and we have, say, a sample size of $n = 100$, then the critical value for the F test with $\alpha = 0.05$ is
+where $W^{\texttt{lm}}$ is the Wald statistic with $\widehat{\mb{V}}^{\texttt{lm}}_{\bfbeta}$ in place of $\widehat{\mb{V}}_{\bfbeta}$. The p-values reported for such tests use the $F_{q,n-k-1}$ distribution because this is the exact distribution of the $F$ statistic when the errors are (a) homoskedastic and (b) normally distributed. 
+
+When the normality assumption does not hold, the $F$ distribution has no exact finite-sample justification but is often used in an "agnostic" manner. The key part of this argument is that critical values based on the upper tail of the $F_{q,n-k-1}$ distribution are always larger than the same upper tail critical values from the $\chi^2_q$ distribution. As $n\to\infty$, however, this gap shrinks as the $F_{q,n-k-1}$ converges to the $\chi^2_q$ distribution. So it might be justified as an *ad hoc* small-sample adjustment to the Wald test to account for the estimated standard errors being noisy (and in some cases downwardly biased) in finite samples. For example, if we used the $F_{q,n-k-1}$ with the interaction example where $q=2$ and we have, say, a sample size of $n = 100$, then the critical value for the F test with $\alpha = 0.05$ is
 
 ```{r}
 qf(0.95, df1 = 2, df2 = 100 - 4)
@@ -597,7 +611,9 @@ qf(0.95, df1 = 2, df2 = 100 - 4)
 
 This result implies a critical value of `r round(2*qf(0.95, df1 = 2, df2 = 100 - 4), 3)` on the scale of the Wald statistic (multiplying it by $q = 2$). Compared to the earlier critical value of `r round(qchisq(p = 0.95, df = 2), 3)` based on the $\chi^2_2$ distribution, we can see that the inferences will be very similar even in moderately sized datasets. 
 
-Is this a useful ad hoc approximation? Doubtful for two reasons. First, the homoskedasticity restriction is nontrivial in real applications. Second, note that the F-statistic reported by `lm()` in R is the test of all the coefficients being equal to 0 jointly except for the intercept. In modern quantitative social sciences, this test is seldom substantively interesting. 
+The agnostic argument for the $F$-distribution is orthogonal to the variance estimator being used. No amount of small-sample critical value adjustments will save a test where homoskedastic variance estimators are used when the errors are truly heteroskedastic. In that case, $W^{\texttt{lm}}$ will not even converge to a $\chi^2_q$ distribution so the test's size will be wrong even in large samples. Under heteroskedasticity, we could make a similar argument for using $F_{q, n-k-1}$ in place of $\chi^2_q$ for the heteroskedasticity-consistent version of the test statistic, $W$. Note, though, that there are no formal guarantees about this procedure but it still may help with finite-sample performance. 
+
+Finally, note that the F-statistic reported by `lm()` in R is the test of all the coefficients being equal to 0 jointly except for the intercept. In modern quantitative social sciences, this test is seldom substantively interesting. 
 
 ## The normal linear model
 
@@ -639,12 +655,15 @@ $$
 
 This theorem says that in the normal linear regression model, the coefficients follow a normal distribution, the t-statistics follow a $t$-distribution, and a transformation of the Wald statistic follows an $F$ distribution. These are **exact** results and do not rely on large-sample approximations. Under the assumption of conditional normality of the errors, the results are as valid for $n = 5$ as for $n = 500{,}000$. 
 
-Few people believe errors follow a normal distribution, so why even present these results? Unfortunately, most statistical software implementations of OLS implicitly assume this when calculating p-values for tests or constructing confidence intervals. In R, for example, the p-value associated with the $t$-statistic reported by `lm()` relies on the $t_{n-k-1}$ distribution, and the critical values used to construct confidence intervals with `confint()` use that distribution as well. When normality does not hold, there is no principled reason to use the $t$ or the $F$ distributions in this way. But we might hold our nose and use this *ad hoc* procedure under two rationalizations:
+Few people believe errors follow a normal distribution, so why even present these results? Unfortunately, most statistical software implementations of OLS implicitly assume this when calculating p-values for tests or constructing confidence intervals. In R, for example, the p-value associated with the $t$-statistic reported by `lm()` relies on the $t_{n-k-1}$ distribution, and the critical values used to construct confidence intervals with `confint()` use that distribution as well. 
 
-- Our tests and confidence intervals depend on estimated standard errors, which can be downwardly biased in finite samples so the confidence intervals will be slightly too narrow and the hypothesis tests will have higher false positive rates. Using the $t$ distribution makes the confidence intervals slightly wider and push the test rejection regions slightly further out, helping to offset the problems caused by downwardly biased standard errors. 
+As discussed above, when normality does not hold, there is no statistical justification for using the $t$ or the $F$ distributions in this way. But, again, there is an agnostic argument for using this *ad hoc* procedure based on two ideas:
+
+- Our tests and confidence intervals depend on estimated standard errors, which are noisy (and in some cases downwardly biased) so hypothesis tests that treatment them as known will reject too often. Using the $t$ distribution makes the confidence intervals slightly wider and pushes the test rejection regions slightly further out, helping to offset these issues. 
 - As $n\to\infty$, the $t_{n-k-1}$ will converge to a standard normal distribution, so the *ad hoc* adjustment will not matter much for medium to large samples. 
 
-These arguments are not very convincing since whether the $t$ approximation will be any better than the normal in finite samples is unclear. Furthermore, it ignores possible heteroskedasticity that might futher degrade the performance of these approximations.  
+As with the $F$-test above, there are two choices at play: the variance estimators (homoskedastic vs HC variance estimators) and the reference distribution (normal vs $t$). Under heteroskedasticity, $t$ critical values cannot undo the problems of using an inconsistent homoskedastic variance estimator. We can still pair HC variance estimators with $t$-based critical values for a reasonable small-sample adjustment, and refinements such as the degrees-of-freedom correction of @ImbKol16 can improve upon $t_{n-k-1}$. 
+
 
 ## Summary
 
