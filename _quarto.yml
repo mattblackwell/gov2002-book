@@ -69,7 +69,10 @@ format:
     pdf-engine: pdflatex
     filters:
       - callouts.lua
-    fontsize: 13pt
+    classoption:
+      - fontsize=13pt
+      - DIV=11
+      - numbers=noendperiod
     include-in-header:
       - _fonts.tex
       - _callouts.tex

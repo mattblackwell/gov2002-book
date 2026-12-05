@@ -23,13 +23,27 @@ jobs:
       - name: Install packages (needed for Rmd)
         run: Rscript -e 'install.packages(c("rmarkdown", "knitr", "jsonlite", "RColorBrewer"))'
 
+      # Restore TinyTeX, including the LaTeX packages installed on the fly in
+      # earlier runs (cochineal, plex, boondox, ...). Bump "v1" to force a fresh
+      # install, e.g. after a new TeX Live release breaks tlmgr.
+      - name: Cache TinyTeX
+        id: cache-tinytex
+        uses: actions/cache@v4
+        with:
+          path: ~/.TinyTeX
+          key: tinytex-${{ runner.os }}-v1-${{ hashFiles('_fonts.tex', '_callouts.tex', '_bold.tex') }}
+
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tinytex: true
+          tinytex: ${{ steps.cache-tinytex.outputs.cache-hit != 'true' }}
+
+      - name: Put cached TinyTeX on PATH
+        if: steps.cache-tinytex.outputs.cache-hit == 'true'
+        run: echo "$HOME/.TinyTeX/bin/x86_64-linux" >> "$GITHUB_PATH"
     
       - name: Render and Publish book
         uses: quarto-dev/quarto-actions/publish@v2

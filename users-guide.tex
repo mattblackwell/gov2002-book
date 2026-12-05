@@ -5,8 +5,8 @@
 \PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
 %
 \documentclass[
-  13pt,
   letterpaper,
+  fontsize=13pt,
   DIV=11,
   numbers=noendperiod]{scrreprt}
 \usepackage{xcolor}
@@ -325,14 +325,14 @@
 \floatname{codelisting}{Listing}
 \newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
 \usepackage{amsthm}
-\theoremstyle{definition}
-\newtheorem{example}{Example}[chapter]
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}[chapter]
 \theoremstyle{plain}
-\newtheorem{theorem}{Theorem}[chapter]
-\theoremstyle{plain}
 \newtheorem{conjecture}{Assumption}[chapter]
+\theoremstyle{definition}
+\newtheorem{example}{Example}[chapter]
 \theoremstyle{remark}
 \AtBeginDocument{\renewcommand*{\proofname}{Proof}}
 \newtheorem*{remark}{Remark}
@@ -9614,12 +9614,12 @@ same upper tail critical values from the \(\chi^2_q\) distribution.
 The second pillar of the agnostic normal model argument is that, as
 \(n\to\infty\), the asymptotic and normal-based inferences will
 converge, so the \emph{ad hoc} adjustment will not matter much for
-medium to large samples. This result holds because the
-\(t_{n-k-1} converges to \N(0, 1)\) and
-\(q\,F_{q,n-k-1} converges to \chi^2_q\) as \(n\to\infty\). For example,
-if we used the \(F_{q,n-k-1}\) with the interaction example where
-\(q=2\) and we have, say, a sample size of \(n = 100\), then the
-critical value for the F test with \(\alpha = 0.05\) is
+medium to large samples. This result holds because the \(t_{n-k-1}\)
+converges to \(\N(0, 1)\) and \(q\,F_{q,n-k-1}\) converges to
+\(\chi^2_q\) as \(n\to\infty\). For example, if we used the
+\(F_{q,n-k-1}\) with the interaction example where \(q=2\) and we have,
+say, a sample size of \(n = 100\), then the critical value for the F
+test with \(\alpha = 0.05\) is
 
 \begin{Shaded}
 \begin{Highlighting}[]
