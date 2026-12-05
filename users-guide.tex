@@ -326,9 +326,9 @@
 \newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
 \usepackage{amsthm}
 \theoremstyle{definition}
-\newtheorem{definition}{Definition}[chapter]
-\theoremstyle{definition}
 \newtheorem{example}{Example}[chapter]
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[chapter]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[chapter]
 \theoremstyle{plain}
@@ -6988,7 +6988,7 @@ recover the CEF exactly. The above examples show how to construct
 saturated models in various situations.
 
 \section{Interpretation of the projection
-coefficients}\label{interpretation-of-the-projection-coefficients}
+coefficients}\label{sec-ols-interpretation}
 
 We have seen how to interpret population projection coefficients when
 the CEF is linear without assumptions. How do we interpret the
@@ -7525,7 +7525,7 @@ corresponding sum of squared residuals.}
 
 \end{figure}%
 
-\section{Model fit}\label{model-fit}
+\section{Model fit}\label{sec-model-fit}
 
 We have learned how to use OLS to obtain an estimate of the best linear
 predictor, but an open question is whether that prediction is any good.
@@ -8326,13 +8326,13 @@ OLS: unbiasedness, consistency, and asymptotic normality.
 The last chapter showcased the least squares estimator and investigated
 many of its more mechanical properties, which are essential for the
 practical application of OLS. But we still need to understand its
-statistical properties, as we discussed in Part I of this book:
-unbiasedness, sampling variance, consistency, and asymptotic normality.
-As we saw then, these properties fall into two categories: finite-sample
-(unbiasedness, sampling variance) and asymptotic (consistency,
-asymptotic normality).
+statistical properties, as we discussed in Chapter~\ref{sec-model-based}
+and Chapter~\ref{sec-asymptotics}: unbiasedness, sampling variance,
+consistency, and asymptotic normality. As we saw then, these properties
+fall into two categories: finite-sample (unbiasedness, sampling
+variance) and asymptotic (consistency, asymptotic normality).
 
-In this chapter, we will focus on the asymptotic properties of OLS
+In this chapter, we will investigate on the asymptotic properties of OLS
 because those properties hold under the relatively mild conditions of
 the linear projection model introduced in
 Section~\ref{sec-linear-projection}. We will see that OLS consistently
@@ -8342,9 +8342,9 @@ for the asymptotic properties of the estimator, we will not need the
 commonly invoked linearity assumption. Next, we will show how linearity
 helps us establish finite-sample properties like unbiasedness and a
 closed-form expression for the conditional sampling variance. Linearity
-and homoskedasticity---the assumption of that the error variance does
-not depend on the covariates--- establish an optimality result for OLS:
-it is the estimator with the lowest sampling variance among all linear,
+and homoskedasticity---the assumption that the error variance does not
+depend on the covariates---establish an optimality result for OLS: it is
+the estimator with the lowest sampling variance among all linear,
 unbiased estimators. We will see how to estimate variance under
 different assumptions about the variance of the errors and how we can
 use these to perform inference for regression coefficients, both
@@ -8472,7 +8472,7 @@ Suppose that the linear projection assumptions hold and, in addition, we
 have \(\E[Y_{i}^{4}] < \infty\) and
 \(\E[\lVert\X_{i}\rVert^{4}] < \infty\). Then the OLS estimator is
 asymptotically normal with \[ 
-\sqrt{n}\left( \bhat - \bfbeta\right) \indist \mb{0}, \mb{V}_{\bfbeta}),
+\sqrt{n}\left( \bhat - \bfbeta\right) \indist \N(\mb{0}, \mb{V}_{\bfbeta}),
 \] where \[ 
 \mb{V}_{\bfbeta} = \mb{Q}_{\mb{XX}}^{-1}\mb{\Omega}\mb{Q}_{\mb{XX}}^{-1} = \left( \E[\X_i\X_i'] \right)^{-1}\E[e_i^2\X_i\X_i']\left( \E[\X_i\X_i'] \right)^{-1}.
 \]
@@ -8488,14 +8488,15 @@ of the OLS estimator's multivariate distribution will allow us to
 conduct hypothesis tests and generate confidence intervals for both
 individual coefficients and groups of coefficients.
 
-Why do we finite fourth moments in this theorem? The CLT requires
+Why do we need finite fourth moments in this theorem? The CLT requires
 \(\X_{i}e_{i}\) to have finite variance, which would mean
 \(\E[e_{i}^{2}\X_{i}\X_{i}'] < \infty\). Finite fourth moments of
-\(Y_i\) and \(\X_i\) ensures this is true. Intuitively, this condition
-means that the tails of the distribution of these variables are not too
-fat, meaning no single observation dominates the OLS estimator and
-distorts the normal shape. Even when the fourth moments are large but
-finite (as when there are a few high-leverage observations), the normal
+\(Y_i\) and \(\X_i\) are a sufficient condition for this. Intuitively,
+finite fourth moments means that the tails of the distribution of these
+variables are not too fat, making it less likely a single observation
+dominates the OLS estimator and distorts the normal shape. Even when the
+fourth moments are finite but large (so that a heavy-tailed covariate
+occasionally produces a high-leverage observation), the normal
 approximation can be poor in moderate samples.
 
 \section{Finite-sample properties of OLS with a linear
@@ -8504,14 +8505,13 @@ CEF}\label{finite-sample-properties-of-ols-with-a-linear-cef}
 The above results have been large-sample properties, and we have not
 addressed finite-sample properties like the sampling variance or
 unbiasedness. Under the linear projection assumptions alone, OLS is
-generally biased without stronger assumptions. Linear projection implies
-the errors are uncorrelated with the covariates \(\E[\X_ie_i] = 0\) but
-does not imply mean independence \(\E[e_i \mid \Xmat] = 0\). It is mean
-independence that ensures the estimation error,
-\((\Xmat'\Xmat)^{-1} \Xmat'\mb{e}\), is on average equal to 0. This
-section introduces the stronger assumption that will allow us to
-establish stronger properties for OLS. As usual, however, remember that
-these stronger assumptions can be wrong.
+generally biased. Linear projection implies the errors are uncorrelated
+with the covariates \(\E[\X_ie_i] = 0\) but does not imply mean
+independence \(\E[e_i \mid \Xmat] = 0\). It is mean independence that
+ensures the estimation error, \((\Xmat'\Xmat)^{-1} \Xmat'\mb{e}\), is on
+average equal to 0. This section introduces the stronger assumption that
+will allow us to establish stronger properties for OLS. As usual,
+however, remember that these stronger assumptions can be wrong.
 
 \begin{conjecture}[Linear Regression
 Model]\protect\hypertarget{cnj-linear-regression-model}{}\label{cnj-linear-regression-model}
@@ -8555,13 +8555,15 @@ establishing some nice statistical properties in finite samples.
 Before proceeding, note that, when focusing on the finite-sample
 inference for OLS, we focus on its properties \textbf{conditional on the
 observed covariates}, such as \(\E[\bhat \mid \Xmat]\) or
-\(\V[\bhat \mid \Xmat]\). The historical reason for this is that the
-researcher often chose these independent variables and so they were not
-random. Thus, sometimes \(\Xmat\) is treated as ``fixed'' in some older
-texts, which might even omit explicit conditioning statements. A
-practical reason to view \(\Xmat\) as fixed is it allows us to treat
-\((\Xmat'\Xmat)^{-1}\Xmat'\) as fixed in the expectations and variances
-which are crucial to the proofs below.
+\(\V[\bhat \mid \Xmat]\). Conditioning in this way will allow us to
+describe the uncertainty of the OLS estimator for \emph{this} particular
+design, \(\Xmat\). Fixed designs such as in agricultural experiments
+were very important in the historical development of statistics so
+\(\Xmat\) was often viewed as fixed, not random. Thus, some older texts
+never even consider a random \(\Xmat\) and might even omit explicit
+conditioning statements. A practical reason to view \(\Xmat\) as fixed
+is that it allows us to treat \((\Xmat'\Xmat)^{-1}\Xmat'\) as fixed in
+the expectations and variances which are crucial to the proofs below.
 
 \begin{theorem}[]\protect\hypertarget{thm-ols-unbiased}{}\label{thm-ols-unbiased}
 
@@ -8606,11 +8608,11 @@ unbiased\footnote{Here we are implicitly still conditioning on
   \(\Xmat'\Xmat\) being invertible given that the estimator does not
   exist when that assumption is violated. This issue is the same one we
   faced in Section~\ref{sec-model-rct} when we implicitly conditioned on
-  both the treatment and control arsm of an RCT having a non-zero number
+  both the treatment and control arms of an RCT having a non-zero number
   of observations.} since \[
 \E[\bhat] = \E[\E[\bhat \mid \Xmat]] = \bfbeta. 
-\] Thus, we can use the conditional and unconditional statements
-interchangably.
+\] Thus, we can use the conditional and unconditional unbiasedness
+statements interchangeably.
 
 There are a lot of variances flying around, so reviewing them is
 helpful. Above, we derived the asymptotic variance of
@@ -8674,6 +8676,40 @@ sampling variance from Theorem~\ref{thm-ols-unbiased}, \[
 \]
 \end{proof}
 
+The homoskedastic conditional sampling variance gives some intuition for
+what drives the precision of the OLS estimates. Let's focus on the
+conditional sampling variance of one of the non-intercept coefficients,
+\(\widehat{\beta}_j\). Let \(s^2_j\) be the sample variance of the
+column of \(\Xmat\) corresponding to \(\widehat{\beta}_j\) and let
+\(R^2_j\) be the coefficient of determination from a regression of that
+column on all other columns. From the Frisch-Waugh-Lovell theorem in
+Section~\ref{sec-residual-regression}, we can write the homoskedastic
+conditional sampling variance as \[
+\V[\widehat{\beta}_j \mid \Xmat ] = \sigma^2 \left[(\Xmat'\Xmat)^{-1}\right]_{jj} = \frac{\sigma^2}{(n-1)s^2_j(1 - R^2_j)},
+\] where \([\cdot]_{jj}\) is the diagonal entry corresponding to
+\(\widehat{\beta}_j\). From this expression, we can see that the
+conditional sampling variance of a coefficient will:
+
+\begin{itemize}
+\tightlist
+\item
+  increase with the conditional variance of the outcome (\(\sigma^2\));
+\item
+  decrease with the sample size, \(n\);
+\item
+  decrease with the variability of the covariate, \(s^2_j\); and
+\item
+  increase with how much the covariate is linearly predicted by other
+  variables in the regression, \(R^2_j\).
+\end{itemize}
+
+When a variable is highly correlated with other variables in the
+regression, \(1 - R^2_j\) will be close to 0 and the variance and
+standard error will blow up. This phenomenon is sometimes called
+\textbf{near multicollinearity}, in contrast to perfect
+multicollinearity, where \(R^2_j = 1\) and the OLS estimator is not
+defined as described in Section~\ref{sec-rank}.
+
 The final result we can derive for the linear CEF under the
 homoskedasticity assumption is an optimality result. That is, we might
 ask if there is another estimator for \(\bfbeta\) that would outperform
@@ -8686,12 +8722,12 @@ famously known as the Gauss-Markov Theorem.
 \begin{theorem}[]\protect\hypertarget{thm-gauss-markov}{}\label{thm-gauss-markov}
 
 Let \(\widetilde{\bfbeta} = \mb{AY}\) be a linear and unbiased estimator
-for \(\bfbeta\). That is, \(\mb{A}\) is \((k+1)\times n\) matrix can
-depend on \(\Xmat\) but not \(\mb{Y}\) and
+for \(\bfbeta\). That is, \(\mb{A}\) is a \((k+1)\times n\) matrix that
+can depend on \(\Xmat\) but not \(\mb{Y}\) and
 \(\E[\widetilde{\bfbeta} \mid \Xmat] = \bfbeta\) for every value of
 \(\bfbeta\). Under the linear CEF model with homoskedastic errors, \[
 \V[\widetilde{\bfbeta}\mid \Xmat] \geq \V[\bhat \mid \Xmat],
-\] where the matrix inequality \(\mb{C} \geq \mb{D}\) is defined as
+\] where the matrix inequality \(\mb{C} \geq \mb{D}\) is defined to mean
 \(\mb{C} - \mb{D}\) is positive semidefinite.
 
 \end{theorem}
@@ -8733,8 +8769,8 @@ the form \(\mb{BB}'\) are positive semidefinite for any matrix
 In this proof, we saw that the difference between the competing
 estimator variance and the OLS variance, \(\sigma^2\mb{BB}'\), was
 positive semidefinite. What does this mean practically? Suppose we are
-interested in some linear combiation of the estimates, \(\mb{a}'\bhat\).
-The variance of this linear combination would be
+interested in some linear combination of the estimates,
+\(\mb{a}'\bhat\). The variance of this linear combination would be
 \(\V[\mb{a}'\bhat \mid \Xmat] = \mb{a}'\V[\bhat \mid \Xmat]\mb{a}\)
 (which is a single scalar number), with a similar expression for
 \(\widetilde{\bfbeta}\). Because
@@ -8746,21 +8782,20 @@ positive semidefinite, we have \[
 \] Thus, the variance of any linear combination of the coefficients for
 any linear, unbiased estimator cannot be lower than the same variance
 for OLS. These linear combinations include selecting a single
-coefficient, meaning the variance of each individual coefficients under
-OLS is no larger than than under \(\widetilde{\bfbeta}\).
+coefficient, meaning the variance of each individual coefficient under
+OLS is no larger than under \(\widetilde{\bfbeta}\).
 
 Many textbooks cite the Gauss-Markov theorem as a critical advantage of
 OLS over other methods, but recognizing its limitations is essential. It
 requires linearity and homoskedastic error assumptions---which can be
 false in many applications---and it only compares OLS to other linear
-\emph{and} unbiased estimators (though Hansen (2022a) extends the result
-to all unbiased estimators).
+\emph{and} unbiased estimators.
 
 \subsection{Properties of the linear regression
 residuals}\label{properties-of-the-linear-regression-residuals}
 
 In the context of the linear regression model, what is the relationship
-between the residuals, \(\widehat{\mb{e}}\) and the errors \(\mb{e}\)?
+between the residuals, \(\widehat{\mb{e}}\), and the errors \(\mb{e}\)?
 We can write the residuals in terms of the errors using the annihilator
 matrix
 \(\mb{M}_{\Xmat} = \mb{I}_{n} - \Xmat (\Xmat'\Xmat)^{-1} \Xmat'\): \[
@@ -8783,7 +8818,7 @@ diagonal, \[
 \]
 
 Under homoskedasticity, all of the diagonal entries will be the same, so
-we can write this as \(\mb{I}_n\sigma^2\), and so the residual variance
+we can write this as \(\mb{1}_n\sigma^2\), and so the residual variance
 becomes \[
 \V[\widehat{\mb{e}} \mid \Xmat] = \mb{M}_{\Xmat}\V[\mb{e} \mid \Xmat]\mb{M}_{\Xmat} = \mb{M}_{\Xmat}\mb{M}_{\Xmat}\sigma^2 = \mb{M}_{\Xmat}\sigma^2,
 \] where the third equality holds because \(\mb{M}_{\Xmat}\) is
@@ -8795,10 +8830,10 @@ annihilator matrix are \(1 - h_{ii}\) (since the leverage values
 have \[ 
 \V[\widehat{e}_i \mid \Xmat] = \E[\widehat{e}_{i}^{2} \mid \Xmat] = (1 - h_{ii})\sigma^{2}.
 \] One property of leverage values, \(h_{ii}\), is that they are
-strictly greater than 0 (in fact, \(h_{ii} \geq 1/n\) in any model with
-an intercept), which shows that the conditional variance of the
-residuals is smaller than the conditional variance of the
-(homoskedastic) CEF errors.
+strictly greater than 0 in any model with an intercept (in fact,
+\(h_{ii} \geq 1/n\) in this case), which shows that the conditional
+variance of the residuals is smaller than the conditional variance of
+the (homoskedastic) CEF errors.
 
 \section{Variance estimation for OLS}\label{sec-ols-variance}
 
@@ -8819,9 +8854,9 @@ the LLN will imply that these are consistent for the quantities we need,
 \(\widehat{\mb{Q}}_{\mb{XX}} \inprob \mb{Q}_{\mb{XX}}\) and
 \(\widehat{\mb{\Omega}} \inprob \mb{\Omega}\).\footnote{The convergence
   of \(\widehat{\mb{\Omega}}\) is more subtle than the others because we
-  are plugging in the residuals in for the true errors. See Hansen
-  (2022b), Ch. 7 for a discussion of the multiple ways to establish this
-  result.} We can plug these into the variance formula to arrive at
+  are plugging in the residuals for the true errors. See Hansen (2022),
+  Ch. 7 for a discussion of the multiple ways to establish this result.}
+We can plug these into the variance formula to arrive at
 \begin{equation}\protect\phantomsection\label{eq-hc0}{ 
 \begin{aligned}
   \widehat{\mb{V}}_{\bfbeta} &= \widehat{\mb{Q}}_{\mb{XX}}^{-1}\widehat{\mb{\Omega}}\widehat{\mb{Q}}_{\mb{XX}}^{-1} \\
@@ -8834,7 +8869,7 @@ accurately, the \textbf{heteroskedasticity-consistent (HC) variance
 estimator}. This estimator is also sometimes called the
 Eicker-Huber-White (EHW) variance estimator after three of the major
 contributors to the development of the estimator (Eicker 1967; Huber
-1967; White 1980). Finally, these are are also referred to as
+1967; White 1980). Finally, these are also referred to as
 \textbf{sandwich variance estimators} where the two
 \(\widehat{\mb{Q}}_{\mb{XX}}^{-1}\) terms are the ``bread'' and the
 \(\widehat{\mb{\Omega}}\) estimator is the ``meat.''
@@ -8858,13 +8893,13 @@ The conditional sampling variance under homoskedasticity, \[
 \mb{V}^{\texttt{lm}}_{\bhat} = \sigma^2 \left( \Xmat'\Xmat \right)^{-1},
 \] only depends on the unknown parameters through
 \(\sigma^2 = \E[e_i^2]\), the error variance. It feels like we could
-just replace the error variance here with the sample variance of the
-residuals, \(\tfrac{1}{n-1} \sum_{i=1}^n \widehat{e}^2_i\). While this
-will work in large samples, it will be generally biased since we saw
-above that the residuals understate the error variance with
-\(\E[\widehat{e}^2_i] = (1 - h_{ii})\sigma^2\). For finite-sample
-inference under a linear regression model, we will need to adjust this
-estimator.
+just replace the error variance here with the variance of the residuals,
+\(\tfrac{1}{n} \sum_{i=1}^n \widehat{e}^2_i\). While this will work in
+large samples, it will be generally biased since we saw above that the
+residuals understate the error variance with
+\(\E[\widehat{e}^2_i \mid \Xmat ]= (1 - h_{ii})\sigma^2\). For
+finite-sample inference under a linear regression model, we will need to
+adjust this estimator.
 
 The following theorem shows that inflating the residual variance
 slightly provides a variance estimator that is unbiased for the
@@ -8901,7 +8936,7 @@ for the residuals being slightly less variable than the actual errors
 (because OLS mechanically attempts to make the residuals small). This is
 the standard variance estimator used by \texttt{lm()} in R and
 \texttt{reg} in Stata. In this context, we call
-\(\widehat{\sigma} = \sqrt{\widehat{\sigma}}^2\) the \textbf{residual
+\(\widehat{\sigma} = \sqrt{\widehat{\sigma}^2}\) the \textbf{residual
 standard error}.
 
 While this variance estimator is typically motivated by the linear
@@ -8994,27 +9029,28 @@ homoskedasticity,
 \textbf{HC2 variance estimator} is \[
 \widehat{\mb{V}}^{\texttt{HC2}}_{\bfbeta} = \widehat{\mb{Q}}_{\mb{XX}}^{-1}\left(\frac{1}{n} \sum_{i=1}^n \frac{\widehat{e}_i^2}{1 - h_{ii}} \X_i\X_i'\right)\widehat{\mb{Q}}_{\mb{XX}}^{-1}.
 \] Under homoskedasticity,
-\(\E[\widehat{e}_i^2 / (1 - h_{ii}) \mid \Xmat] = \sigma^2\), so HC2 is
-exactly unbiased in this setting while remaining consistent if the
-errors are actually heteroskedastic.
+\(\E[\widehat{e}_i^2 / (1 - h_{ii}) \mid \Xmat] = \sigma^2\), so
+\(\widehat{\mb{V}}^{\texttt{HC2}}_{\bfbeta} / n\) is exactly unbiased
+for \(\V[\bhat \mid \Xmat]\) in this setting while remaining consistent
+if the errors are actually heteroskedastic.
 
 Finally, we can also replace the errors with the leave-one-out (LOO)
 residuals from Section~\ref{sec-outliers},
-\(\ddot{e}_i = \widehat{e}_i / (1 - h_{ii})\). Recall that high-leverage
-observations can pull the fitted line toward itself, meaning its usual
-residual understates the true prediction error. Dividing the usual
-residual by \((1 - h_{ii})\) gives the prediction error for unit \(i\)
-if we had fit the model without unit \(i\). This approach motivates the
-\textbf{HC3 variance estimator}, \[
+\(\ddot{e}_i = \widehat{e}_i / (1 - h_{ii})\). Recall that a
+high-leverage observation can pull the fitted line toward itself,
+meaning its usual residual understates the true prediction error.
+Dividing the usual residual by \((1 - h_{ii})\) gives the prediction
+error for unit \(i\) if we had fit the model without unit \(i\). This
+approach motivates the \textbf{HC3 variance estimator}, \[
 \widehat{\mb{V}}^{\texttt{HC3}}_{\bfbeta} = \widehat{\mb{Q}}_{\mb{XX}}^{-1}\left(\frac{1}{n} \sum_{i=1}^n \left(\frac{\widehat{e}_i}{1 - h_{ii}}\right)^2 \X_i\X_i'\right)\widehat{\mb{Q}}_{\mb{XX}}^{-1}.
-\] No matter which of the HC0 through HC3 variance estimators, we can
-obtain estimated standard errors by dividing by \(n\) and taking the
+\] No matter which of the HC0 through HC3 variance estimators we use, we
+can obtain estimated standard errors by dividing by \(n\) and taking the
 square root of the diagonal entries.
 
-Note that \((1/n) \geq h_{ii} \geq 1\) in any model with an intercept
+Note that \((1/n) \leq h_{ii} \leq 1\) in any model with an intercept
 and that HC2 and HC3 only exist when \(h_{ii} < 1\). When this is true,
 we can see that
-\((\widehat{e}_i / (1 - h_{ii}))^2 > \widehat{e}_i^2 / (1 - h_{ii}) > \widehat{e}_i^2\)
+\((\widehat{e}_i / (1 - h_{ii}))^2 \geq \widehat{e}_i^2 / (1 - h_{ii}) \geq \widehat{e}_i^2\)
 which implies we can order the standard errors from these estimators
 from smallest to largest as HC0, HC2, then HC3 (HC1 will always be
 larger than HC0 but cannot be consistently ordered against the others).
@@ -9023,32 +9059,40 @@ It is possible, though beyond the scope of the book, to show that all of
 the HC variance estimators are consistent for \(\mb{V}_{\bfbeta}\) so
 choosing among them depends more on finite-sample performance. The HC2
 estimator has a very nice property: in a regression with a single binary
-covariates, it will produce the exact same standard error estimates as
+covariate, it will produce the exact same standard error estimates as
 Equation~\ref{eq-diff-in-means-se} in the discussion of
-difference-in-means in Section~\ref{sec-model-rct}. Thus, HC2 variance
-estimator is also unbiased under arbitrary heteroskedasticity in this
-special case, though this does not extend to more general settings.
+difference-in-means in Section~\ref{sec-model-rct}. Thus, the HC2
+variance estimator is also unbiased under arbitrary heteroskedasticity
+in this special case, though this does not extend to more general
+settings.
 
-Under the linear regression model, HC3 overstates the conditional
-variance \(\mb{V}_{\bhat}\) on average regardless of the pattern of
-heteroskedasticity (Hansen 2022b, 4.14). Of course, this upward average
-bias does not make HC3-based tests conservative. All variance
-estimators, including HC3, are noisy and tend to be right-skewed, which
-means that \emph{median} HC3 estimate will be too small in many samples.
-Still, some simulation studies have found that HC3 comes closest to
-nominal rejection rates when the null hypothesis is true among the
-HC0--HC3 estimators (MacKinnon and White 1985; Long and Ervin 2000). The
-performance of the estimators depends heavily on whether a few
-observations have high leverage, in which case HC variance estimators
-will tend to over-reject even with large \(n\) (Cribari-Neto 2004). HC2
-with a degree-of-freedom correction for the \(t\) reference distribution
-improves performs consierably better in these settings (Imbens and
-Kolesár 2016). Both HC2 and HC3 are reasonable default choices. Finally,
-a large difference between HC standard errors and homoskedastic standard
-errors does not invalidate HC-based inference for the best linear
-predictor, but it does indicate that a linear CEF or homoskedasticity
-may be problematic assumptions that require investigation if the goal is
-to estimate the CEF (King and Roberts 2015).
+Under the linear regression model, HC3 (divided by \(n\)) overstates the
+conditional variance \(\mb{V}_{\bhat}\) on average regardless of the
+pattern of heteroskedasticity (Hansen 2022, sec. 4.14). Of course, this
+upward average bias does not make HC3-based tests conservative. All
+variance estimators, including HC3, are noisy and below-average variance
+estimates inflate the rejection rate more than above-average variance
+estimates can deflate it, leading to over-rejection of true null
+hypotheses. Still, some simulation studies have found that HC3 comes
+closest to nominal rejection rates when the null hypothesis is true
+among the HC0--HC3 estimators (MacKinnon and White 1985; Long and Ervin
+2000). The performance of the estimators depends heavily on whether a
+few observations have high leverage, in which case HC-based tests will
+tend to over-reject even with large \(n\) (Cribari-Neto 2004). HC2 with
+a degree-of-freedom correction for the \(t\) reference distribution
+improves performs considerably better in these settings (Imbens and
+Kolesár 2016). With the standard degrees of freedom, HC3 is usually the
+safer default, since its estimated standard errors will never be smaller
+than the HC2 standard errors. HC2 is a more attractive option when
+paired the the Bell--McCaffrey degrees of freedom recommended by Imbens
+and Kolesár (2016) (see below for software implementations of both).
+
+Finally, a large difference between HC standard errors and homoskedastic
+standard errors does not invalidate HC-based inference for the best
+linear predictor, but it does indicate that a linear CEF or
+homoskedasticity may be problematic assumptions that require
+investigation if the goal is to estimate the CEF (King and Roberts
+2015).
 
 \section{Inference for OLS
 coefficients}\label{inference-for-ols-coefficients}
@@ -9058,30 +9102,33 @@ coefficients}\label{inference-for-individual-coefficients}
 
 Now that we have established the asymptotic normality of the OLS
 estimator and developed a consistent estimator of its variance, we can
-proceed with all of the statistical inference tools we discussed in Part
-I, including hypothesis tests and confidence intervals.
+proceed with all of the statistical inference tools we discussed in
+earlier chapters, including hypothesis tests
+(Chapter~\ref{sec-hypothesis-tests}) and confidence intervals
+(Chapter~\ref{sec-confidence-intervals}).
 
 We begin by defining the estimated \textbf{heteroskedasticity-consistent
 standard errors} as \[ 
 \widehat{\se}[\widehat{\beta}_{j}] = \sqrt{[\widehat{\mb{V}}_{\bhat}]_{jj}} = \sqrt{\frac{[\widehat{\mb{V}}_{\bfbeta}]_{jj}}{n}},
 \] where \([\mb{A}]_{jj}\) is the \(j\)th diagonal entry of the matrix
 \(\mb{A}\). Here, \(\widehat{\mb V}_{\bfbeta}\) can be any of the HC
-estimator above; in practice, we would use HC2 or HC3.
+estimators above; in practice, we would use HC3 or HC2 with the degrees
+of freedom correction.
 
 Hypothesis tests and confidence intervals for individual coefficients
 are almost precisely the same as with the most general case presented in
-Part I. For a two-sided test of \(H_0: \beta_j = b\) versus
-\(H_1: \beta_j \neq b\), we can build the Wald statistic and conclude
-that, under the null, \[
-\frac{\widehat{\beta}_j - b}{\widehat{\se}[\widehat{\beta}_{j}]} \indist \N(0, 1).
+Chapter~\ref{sec-hypothesis-tests}. For a two-sided test of
+\(H_0: \beta_j = b_0\) versus \(H_1: \beta_j \neq b_0\), we can build
+the Wald statistic and conclude that, under the null, \[
+T = \frac{\widehat{\beta}_j - b_0}{\widehat{\se}[\widehat{\beta}_{j}]} \indist \N(0, 1).
 \] Statistical software will typically and helpfully provide this
 statistic (by default with homoskedastic standard errors) for the null
 hypothesis of no (partial) linear relationship between \(X_{ij}\) and
 \(Y_i\), \[ 
-T = \frac{\widehat{\beta}_{j}}{\widehat{\se}[\widehat{\beta}_{j}]},
+\frac{\widehat{\beta}_{j}}{\widehat{\se}[\widehat{\beta}_{j}]},
 \] which measures how large the estimated coefficient is in standard
 errors. With \(\alpha = 0.05\), asymptotic normality would imply that we
-reject this null when \(|t| \geq 1.96\). We can form asymptotically
+reject this null when \(|T| \geq 1.96\). We can form asymptotically
 valid confidence intervals with \[ 
 \left[\widehat{\beta}_{j} - z_{1-\alpha/2}\;\widehat{\se}[\widehat{\beta}_{j}],\;\widehat{\beta}_{j} + z_{1-\alpha/2}\;\widehat{\se}[\widehat{\beta}_{j}]\right]. 
 \] For reasons we will discuss below, standard software typically relies
@@ -9092,17 +9139,20 @@ consequence in large samples.
 \begin{bookcallout}{note}{HC0 through HC3 in statistical software}
 
 As mentioned above, the default output from statistical software like
-\texttt{reg} in STATA and \texttt{lm()} in R reports homoskedastic
+\texttt{reg} in Stata and \texttt{lm()} in R reports homoskedastic
 standard errors and uses them for tests and confidence intervals. Most
 statistical software has relatively easy ways to obtain the HC standard
-errors. In STATA, one can add \texttt{,\ robust} to a regression call to
+errors. In Stata, one can add \texttt{,\ robust} to a regression call to
 obtain HC1 standard errors. In R, the function
 \texttt{sandwich::vcovHC()} combined with \texttt{lmtest::coeftest()}
 defaults to providing HC3 and \texttt{estimatr::lm\_robust()} defaults
-to HC2, though both can return any of the HC options covered above.
+to HC2, though both can return any of the HC options covered above. We
+can also obtain the Bell--McCaffrey degrees of freedom advocated by
+Imbens and Kolesár (2016) via \texttt{vce(hc2,\ dfadjust)} in Stata and
+\texttt{dfadjust::dfadjustSE()} in R.
 
 For the data of Acemoglu et al. (2001), we can implement both the
-homoskedastic default variance esitmator and the HC3 estimator.
+homoskedastic default variance estimator and the HC3 estimator.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -9131,6 +9181,14 @@ homoskedastic default variance esitmator and the HC3 estimator.
 \CommentTok{\#\textgreater{} avexpr      0.531871   0.029492  18.035 \textless{} 2.2e{-}16 ***}
 \CommentTok{\#\textgreater{} {-}{-}{-}}
 \CommentTok{\#\textgreater{} Signif. codes:  0 \textquotesingle{}***\textquotesingle{} 0.001 \textquotesingle{}**\textquotesingle{} 0.01 \textquotesingle{}*\textquotesingle{} 0.05 \textquotesingle{}.\textquotesingle{} 0.1 \textquotesingle{} \textquotesingle{} 1}
+
+\DocumentationTok{\#\# HC2 with Imbens and Kolesár df adjustment}
+\NormalTok{dfadjust}\SpecialCharTok{::}\FunctionTok{dfadjustSE}\NormalTok{(mod)}
+\CommentTok{\#\textgreater{} }
+\CommentTok{\#\textgreater{} Coefficients:}
+\CommentTok{\#\textgreater{}              Estimate     HC1 se     HC2 se    Adj. se       df      p{-}value}
+\CommentTok{\#\textgreater{} (Intercept) 4.6260894 0.24066541 0.24119574 0.24750440 47.45780 5.398046e{-}24}
+\CommentTok{\#\textgreater{} avexpr      0.5318713 0.02906876 0.02914583 0.02988635 48.82152 1.899521e{-}23}
 \end{Highlighting}
 \end{Shaded}
 
@@ -9147,23 +9205,24 @@ With multiple coefficients, we might have hypotheses that involve more
 than one coefficient. As an example, consider a regression with an
 interaction between two covariates, \[
 Y_i = \beta_0 + X_i\beta_1 + Z_i\beta_2 + X_iZ_i\beta_3 + e_i.
-\] Suppose we wanted to test the hypothesis that \(X_i\) does not enter
+\] Suppose we wanted to test the hypothesis that \(Z_i\) does not enter
 the best linear predictor for \(Y_i\). That would be \[ 
-H_{0}: \beta_{1} = 0 \text{ and } \beta_{3} = 0\quad\text{vs}\quad H_{1}: \beta_{1} \neq 0 \text{ or } \beta_{3} \neq 0,
+H_{0}: \beta_{2} = 0 \text{ and } \beta_{3} = 0\quad\text{vs}\quad H_{1}: \beta_{2} \neq 0 \text{ or } \beta_{3} \neq 0,
 \] where we usually write the null more compactly as
-\(H_0: \beta_1 = \beta_3 = 0\).
+\(H_0: \beta_2 = \beta_3 = 0\).
 
 To test this null hypothesis, we need a test statistic that
 discriminates between the two hypotheses: it should be large when the
 alternative is true and small when the null is true. With a single
-coefficient, we usually test the null hypothesis of \(H_0: \beta_j = b\)
-with the Wald statistic from Section~\ref{sec-wald-test}, \[ 
-T = \frac{\widehat{\beta}_{j} - b}{\widehat{\se}[\widehat{\beta}_{j}]},
-\] and we usually take the absolute value, \(|t|\), as our measure of
+coefficient, we usually test the null hypothesis of
+\(H_0: \beta_j = b_0\) with the Wald statistic from
+Section~\ref{sec-wald-test}, \[ 
+T = \frac{\widehat{\beta}_{j} - b_0}{\widehat{\se}[\widehat{\beta}_{j}]},
+\] and we usually take the absolute value, \(|T|\), as our measure of
 how extreme our estimate is given the null distribution. But notice that
 we could also use the square of the Wald statistic, which is
 \begin{equation}\protect\phantomsection\label{eq-squared-t}{ 
-T^{2} = \frac{\left(\widehat{\beta}_{j} - b\right)^{2}}{\widehat{\V}[\widehat{\beta}_{j}]} = \frac{n\left(\widehat{\beta}_{j} - b\right)^{2}}{[\widehat{\mb{V}}_{\bfbeta}]_{jj}}. 
+T^{2} = \frac{\left(\widehat{\beta}_{j} - b_0\right)^{2}}{\widehat{\V}[\widehat{\beta}_{j}]} = \frac{n\left(\widehat{\beta}_{j} - b_0\right)^{2}}{[\widehat{\mb{V}}_{\bfbeta}]_{jj}}. 
 }\end{equation}
 
 While \(|T|\) is the usual test statistic we use for two-sided tests, we
@@ -9179,7 +9238,7 @@ Can we generalize this idea to hypotheses about multiple parameters?
 Adding the sum of squared distances for each component of the null
 hypothesis is straightforward. For our interaction example, that would
 be \[ 
-\widehat{\beta}_1^2 + \widehat{\beta}_3^2.
+\widehat{\beta}_2^2 + \widehat{\beta}_3^2.
 \] Remember, however, that some of the estimated coefficients are
 noisier than others, so we should account for the uncertainty just like
 we did for the single coefficient tests.
@@ -9191,7 +9250,7 @@ coefficients as \(H_{0}: \mb{L}\bfbeta = \mb{c}\), where \(\mb{L}\) is a
 in the interaction case, we have \[ 
 \mb{L} =
 \begin{pmatrix}
-  0 & 1 & 0 & 0 \\
+  0 & 0 & 1 & 0 \\
   0 & 0 & 0 & 1 \\
 \end{pmatrix}
 \qquad
@@ -9200,7 +9259,7 @@ in the interaction case, we have \[
   0 \\
   0
 \end{pmatrix}
-\] Thus, \(\mb{L}\bfbeta = \mb{0}\) is equivalent to \(\beta_1 = 0\) and
+\] Thus, \(\mb{L}\bfbeta = \mb{0}\) is equivalent to \(\beta_2 = 0\) and
 \(\beta_3 = 0\). Notice that with other \(\mb{L}\) matrices, we could
 represent more complicated hypotheses like \(2\beta_1 - \beta_2 = 34\),
 though we mostly stick to simpler functions. Linear transformations of
@@ -9230,10 +9289,10 @@ uncorrelated.\footnote{The form of the Wald statistic is that of a
   metric of \(\mb{x}\) from the origin where \(\mb{C}\) is a symmetric
   positive-definite weighting matrix.}
 
-Why transform the data in this way? Figure~\ref{fig-wald} shows the
+Why transform the estimates in this way? Figure~\ref{fig-wald} shows the
 contour plot of a hypothetical joint distribution of two coefficients
 from an OLS regression. Suppose the null is true, so \(\mb{L}\bhat\) is
-distributed around \(\mb{c} = (1,2)\). We might want to know the
+distributed around \(\mb{c} = (0,0)\). We might want to know the
 distance between different points in the distribution and the mean of
 this null distribution. Without considering the joint distribution, the
 circle is obviously closer to the mean than the triangle. However,
@@ -9248,7 +9307,7 @@ takes into consideration how much of a ``climb'' it is for
 
 \centering{
 
-\pandocbounded{\includegraphics[keepaspectratio]{ols_properties_files/figure-pdf/fig-wald-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Contour plot of a bivariate normal distribution centered at the origin, with the estimate of beta 1 on the horizontal axis and the estimate of beta 3 on the vertical axis. The contours are ellipses tilted up and to the right, because the two estimates are positively correlated and the vertical spread is larger than the horizontal spread. Contour colors run from dark red near the center to dark blue at the edges. Two points are connected to the center by dashed lines. A circle at (-0.75, 1) is close to the center in straight-line distance but sits across the narrow direction of the ellipses, near the outermost, low-density blue contours. A triangle at (1, 2) is farther away in straight-line distance but lies along the long axis of the ellipses, on a middle, higher-density orange contour.}]{ols_properties_files/figure-pdf/fig-wald-1.pdf}}
 
 }
 
@@ -9259,13 +9318,20 @@ consider the joint distribution.}
 
 \end{figure}%
 
-If \(\mb{L}\) only has one row, our Wald statistic is the same as the
-squared single-coefficient statistic, \(W = T^2\). This fact will help
-us think about the asymptotic distribution of \(W\). Note that as
-\(n\to\infty\), we know that by the asymptotic normality of \(\bhat\),
-\[ 
-t = \frac{\widehat{\beta}_{j} - \beta_{j}}{\widehat{\se}[\widehat{\beta}_{j}]} \indist \N(0,1)
-\] so \(t^2\) will converge in distribution to a \(\chi^2_1\) (since a
+Let's focus on the simple case of a single row, \(\mb{L} = \mb{a}'\),
+which covers both single coefficients and linear combinations such as
+\(\beta_1 + \beta_3\). In this case, \(\mb{a}'\bhat\) is linear
+combination of approximately normal variables so it too will be
+approximately normal with estimated standard errors
+\(\widehat{\se}[\mb{a}'\bhat] = \sqrt{\mb{a}'\widehat{\mb{V}}_{\bhat}\mb{a}}\),
+allowing us to form \(t\)-tests and confidence intervals exactly as for
+a single coefficient. Furthermore, our Wald statistic in this setting is
+the same as the squared single-coefficient statistic, \(W = T^2\). This
+fact will help us think about the asymptotic distribution of \(W\). Note
+that as \(n\to\infty\), we know that by the asymptotic normality of
+\(\bhat\), \[ 
+T = \frac{\widehat{\beta}_{j} - \beta_{j}}{\widehat{\se}[\widehat{\beta}_{j}]} \indist \N(0,1)
+\] so \(T^2\) will converge in distribution to a \(\chi^2_1\) (since a
 \(\chi^2_1\) distribution is just one standard normal distribution
 squared). After recentering and rescaling by the covariance matrix,
 \(W\) converges to the sum of \(q\) squared independent standard
@@ -9300,10 +9366,95 @@ example, we could use:
 
 \end{bookcallout}
 
-Finally, note that the F-statistic reported by \texttt{lm()} in R is the
-test of all the coefficients being equal to 0 jointly except for the
-intercept. In modern quantitative social sciences, this test is seldom
-substantively interesting.
+\begin{example}[]\protect\hypertarget{exm-ajr-interaction}{}\label{exm-ajr-interaction}
+
+Returning to the data of Acemoglu et al. (2001), suppose we ran a model
+that included the strength of property rights variable, a dummy for
+African countries, and an interaction between these two. The interaction
+measures how different the slope of the income-property rights
+relationship is between African and non-African countries.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{inter\_mod }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(logpgp95 }\SpecialCharTok{\textasciitilde{}}\NormalTok{ avexpr }\SpecialCharTok{*}\NormalTok{ africa, }\AttributeTok{data =}\NormalTok{ ajr)}
+
+\NormalTok{lmtest}\SpecialCharTok{::}\FunctionTok{coeftest}\NormalTok{(inter\_mod, sandwich}\SpecialCharTok{::}\FunctionTok{vcovHC}\NormalTok{(inter\_mod))}
+\CommentTok{\#\textgreater{} }
+\CommentTok{\#\textgreater{} t test of coefficients:}
+\CommentTok{\#\textgreater{} }
+\CommentTok{\#\textgreater{}                Estimate Std. Error t value Pr(\textgreater{}|t|)    }
+\CommentTok{\#\textgreater{} (Intercept)    5.444510   0.279366 19.4888   \textless{}2e{-}16 ***}
+\CommentTok{\#\textgreater{} avexpr         0.451603   0.032204 14.0232   \textless{}2e{-}16 ***}
+\CommentTok{\#\textgreater{} africa         0.108788   0.624853  0.1741   0.8621    }
+\CommentTok{\#\textgreater{} avexpr:africa {-}0.156587   0.107536 {-}1.4561   0.1483    }
+\CommentTok{\#\textgreater{} {-}{-}{-}}
+\CommentTok{\#\textgreater{} Signif. codes:  0 \textquotesingle{}***\textquotesingle{} 0.001 \textquotesingle{}**\textquotesingle{} 0.01 \textquotesingle{}*\textquotesingle{} 0.05 \textquotesingle{}.\textquotesingle{} 0.1 \textquotesingle{} \textquotesingle{} 1}
+\end{Highlighting}
+\end{Shaded}
+
+When looking at the two Africa terms, neither is statistically
+significant, so we might conclude that the Africa variable could be
+omitted from the regression. We can use the \texttt{lmtest::waldtest()}
+function to conduct a Wald test. For this, we have to explicitly ask for
+the \(\chi^2_q\) reference distribution with \texttt{test\ =\ "Chisq"}
+because the function defaults to an \(F\) distribution otherwise (for
+reasons discussed below).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{lmtest}\SpecialCharTok{::}\FunctionTok{waldtest}\NormalTok{(}
+\NormalTok{  inter\_mod,}
+  \FunctionTok{c}\NormalTok{(}\StringTok{"africa"}\NormalTok{, }\StringTok{"avexpr:africa"}\NormalTok{), }\DocumentationTok{\#\# terms to drop from \textasciigrave{}inter\_mod\textasciigrave{}}
+  \AttributeTok{vcov =}\NormalTok{ sandwich}\SpecialCharTok{::}\FunctionTok{vcovHC}\NormalTok{(inter\_mod),}
+  \AttributeTok{test =} \StringTok{"Chisq"}
+\NormalTok{)}
+\CommentTok{\#\textgreater{} Wald test}
+\CommentTok{\#\textgreater{} }
+\CommentTok{\#\textgreater{} Model 1: logpgp95 \textasciitilde{} avexpr * africa}
+\CommentTok{\#\textgreater{} Model 2: logpgp95 \textasciitilde{} avexpr}
+\CommentTok{\#\textgreater{}   Res.Df Df  Chisq Pr(\textgreater{}Chisq)    }
+\CommentTok{\#\textgreater{} 1    107                         }
+\CommentTok{\#\textgreater{} 2    109 {-}2 26.223  2.022e{-}06 ***}
+\CommentTok{\#\textgreater{} {-}{-}{-}}
+\CommentTok{\#\textgreater{} Signif. codes:  0 \textquotesingle{}***\textquotesingle{} 0.001 \textquotesingle{}**\textquotesingle{} 0.01 \textquotesingle{}*\textquotesingle{} 0.05 \textquotesingle{}.\textquotesingle{} 0.1 \textquotesingle{} \textquotesingle{} 1}
+\end{Highlighting}
+\end{Shaded}
+
+Perhaps surprisingly, the \(p\)-value associated with dropping both
+Africa variables is small enough to reject for any typical \(\alpha\)
+value. Why does this seemingly disagree with the two single-coefficient
+tests? Recall that the \texttt{africa} coefficient measures the
+difference in predicted income between African and non-African countries
+\emph{when the property rights score is 0}, which is far below the
+observed range of that variable. If we center the property rights
+variable at its mean as described in
+Section~\ref{sec-ols-interpretation}, we see that the \texttt{africa}
+variable becomes significant:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ajr}\SpecialCharTok{$}\NormalTok{avexpr\_cent }\OtherTok{\textless{}{-}}\NormalTok{ ajr}\SpecialCharTok{$}\NormalTok{avexpr }\SpecialCharTok{{-}} \FunctionTok{mean}\NormalTok{(ajr}\SpecialCharTok{$}\NormalTok{avexpr, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{center\_mod }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(logpgp95 }\SpecialCharTok{\textasciitilde{}}\NormalTok{ avexpr\_cent }\SpecialCharTok{*}\NormalTok{ africa, }\AttributeTok{data =}\NormalTok{ ajr)}
+
+\NormalTok{lmtest}\SpecialCharTok{::}\FunctionTok{coeftest}\NormalTok{(center\_mod, sandwich}\SpecialCharTok{::}\FunctionTok{vcovHC}\NormalTok{(center\_mod))}
+\CommentTok{\#\textgreater{} }
+\CommentTok{\#\textgreater{} t test of coefficients:}
+\CommentTok{\#\textgreater{} }
+\CommentTok{\#\textgreater{}                     Estimate Std. Error  t value  Pr(\textgreater{}|t|)    }
+\CommentTok{\#\textgreater{} (Intercept)         8.635756   0.076263 113.2361 \textless{} 2.2e{-}16 ***}
+\CommentTok{\#\textgreater{} avexpr\_cent         0.451603   0.032204  14.0232 \textless{} 2.2e{-}16 ***}
+\CommentTok{\#\textgreater{} africa             {-}0.997736   0.220879  {-}4.5171 1.621e{-}05 ***}
+\CommentTok{\#\textgreater{} avexpr\_cent:africa {-}0.156587   0.107536  {-}1.4561    0.1483    }
+\CommentTok{\#\textgreater{} {-}{-}{-}}
+\CommentTok{\#\textgreater{} Signif. codes:  0 \textquotesingle{}***\textquotesingle{} 0.001 \textquotesingle{}**\textquotesingle{} 0.01 \textquotesingle{}*\textquotesingle{} 0.05 \textquotesingle{}.\textquotesingle{} 0.1 \textquotesingle{} \textquotesingle{} 1}
+\end{Highlighting}
+\end{Shaded}
+
+The Wald test is able to detect this because it takes into account the
+strong negative correlation between the \texttt{africa} term and the
+interaction term.
+
+\end{example}
 
 \section{The normal linear model}\label{the-normal-linear-model}
 
@@ -9345,14 +9496,59 @@ There are a couple of important points:
   assumption baked in.
 \end{itemize}
 
+Recall we can write the OLS estimator as
+\(\bhat = \bfbeta + (\Xmat'\Xmat)^{-1}\Xmat'\mb{e}\). Thus, OLS
+coefficients are a linear function of the normal errors \(\mb{e}\),
+which makes them conditionally normal.
+
 \begin{theorem}[]\protect\hypertarget{thm-normal-ols}{}\label{thm-normal-ols}
 
 Under Assumption~\ref{cnj-normal-errors}, we have \[
-  \bhat \mid \Xmat \sim \N\left(\bfbeta, \sigma^{2}\left(\Xmat'\Xmat\right)^{-1}\right).
-\] Furthermore, under the null hypothesis \(\beta_j = b_0\), \[
+  \bhat \mid \Xmat \sim \N\left(\bfbeta, \sigma^{2}\left(\Xmat'\Xmat\right)^{-1}\right),
+\] and \[
+\widehat{\mb{e}} \mid \Xmat \sim \N(0, \sigma^2\mb{M}_{\Xmat}).
+\]
+
+Furthermore, \(\bhat\) and \(\widehat{\mb{e}}\) are independent.
+
+\end{theorem}
+
+\begin{proof}
+Under the normal model, the OLS estimator and the residuals,
+\(\widehat{\mb{e}} = \mb{M}_{\Xmat}\mb{e}\), are linear functions of the
+normal errors. This establishes normality for both and the means and
+variances were established above. For two variables that are jointly
+normal, uncorrelated implies independent. Because the residuals have
+mean zero, we can establish this by showing that
+\(\E[(\bhat - \bfbeta)\widehat{\mb{e}}' \mid \Xmat] = \mb{0}\). \[
+\begin{aligned}
+\E[(\bhat - \bfbeta)\widehat{\mb{e}}' \mid \Xmat] & =\E\left[(\Xmat'\Xmat)^{-1}\Xmat'\mb{e}\mb{e}'\mb{M}_{\Xmat} \mid \Xmat \right] \\
+&= (\Xmat'\Xmat)^{-1}\Xmat'\underbrace{\E[\mb{e}\mb{e}' \mid \Xmat ]}_{\sigma^2\mb{1}_n} \mb{M}_{\Xmat} \\
+&= \sigma^2(\Xmat'\Xmat)^{-1}\Xmat'\mb{M}_{\Xmat} = \mb{0},
+\end{aligned}
+\] where the final equality used the \(\Xmat'\mb{M}_{\Xmat} = \mb{0}\)
+by the properties of the projection matrix (residuals from a projection
+of a vector onto its own space are always 0).
+\end{proof}
+
+Theorem~\ref{thm-normal-ols} implies that any of the individual
+coefficients (or really any linear combination of the coefficients) are
+also normally distributed, \[
+ \widehat{\beta}_{j} \mid \Xmat \sim \N\left(\beta_j,\; \sigma^2 \left[(\Xmat'\Xmat)^{-1}\right]_{jj} \right).
+\]
+
+There are two tests with exact reference distributions under the normal
+model. They are versions of the single-coefficient and
+multiple-coefficient Wald statistics, and they are called the \(t\)-test
+and \(F\)-test, respectively, after their reference distribution.
+
+\begin{theorem}[]\protect\hypertarget{thm-normal-ols-inference}{}\label{thm-normal-ols-inference}
+
+Under Assumption~\ref{cnj-normal-errors} and the null hypothesis
+\(\beta_j = b_0\), \[
 T^{\texttt{lm}} = \frac{\widehat{\beta}_{j} - b_0}{\sqrt{[\widehat{\mb{V}}^{\texttt{lm}}_{\bhat}]_{jj}}} \sim t_{n-k-1},
 \] and under the null hypothesis that \(\mb{L}\bfbeta=\mb{c}\), \[ 
-  W^{\texttt{lm}}/q \sim F_{q, n-k-1},
+F = W^{\texttt{lm}}/q \sim F_{q, n-k-1},
 \] where \(W^{\texttt{lm}}\) is the Wald statistic with
 \(\widehat{\mb{V}}^{\texttt{lm}}_{\bfbeta}\) in place of
 \(\widehat{\mb{V}}_{\bfbeta}\).
@@ -9360,34 +9556,39 @@ T^{\texttt{lm}} = \frac{\widehat{\beta}_{j} - b_0}{\sqrt{[\widehat{\mb{V}}^{\tex
 \end{theorem}
 
 \begin{proof}
-Normality holds because
-\(\bhat - \bfbeta = (\Xmat'\Xmat)^{-1}\Xmat'\mb{e}\) is a linear
-function of the normal errors. We can write the \(T\) as \[
+First note that the sum of the squared residuals is the sum of squared
+normals, so we have
+\((n - k - 1)\widehat{\sigma}^2 / \sigma^2 = \mb{e}'\mb{M}_{\Xmat}\mb{e}/sigma^2 \sim \chi^2_{n-k-1}\).
+In addition, \(\widehat{\sigma}^2\) is a function of
+\(\widehat{\mb{e}}\) so by Theorem~\ref{thm-normal-ols} it is
+independent of \(\bhat\).
+
+Next, we can rewrite \(T^{\texttt{lm}}\) as \[
 \begin{aligned}
-T^{\texttt{lm}} &=  \frac{\widehat{\beta}_{j} - b_0}{\sigma\sqrt{[(\Xmat'\Xmat)^{-1}]_{jj}}} \bigg/ \left(\frac{(n- k - 1)\widehat{\sigma}^2}{\sigma^2} \big/ (n -k - 1)\right)^{1/2}\\
-& \sim \frac{\N(0, 1)}{\sqrt{\chi^2_{n-k-1} / (n -k -1)}}.
+T^{\texttt{lm}} =  \underbrace{\frac{\widehat{\beta}_{j} - b_0}{\sigma\sqrt{[(\Xmat'\Xmat)^{-1}]_{jj}}}}_{\sim\N(0,1)} \bigg/ \underbrace{\left(\frac{(n- k - 1)\widehat{\sigma}^2}{\sigma^2} \big/ (n -k - 1)\right)^{1/2}}_{\sim \sqrt{\chi^2_{n-k-1} / (n -k -1)}}
 \end{aligned}
-\] Because the two terms are independent, standard results imply
-\(T^{\texttt{lm}}\) has a \(t_{n-k-1}\) distribution. A similar
-derivation gives the \(F\) result.
+\] The ratio of a standard normal and the square root of a scaled
+\(\chi^2_{\nu}/\nu\) is \(t_{\nu}\), where \(\nu = n-k-1\) in this case.
+A similar derivation gives the \(F\) result.
 \end{proof}
 
-This theorem says that in the normal linear regression model, the
-coefficients follow a normal distribution, the t-statistics follow a
-\(t\)-distribution, and a transformation of the Wald statistic follows
-an \(F\) distribution. These are \textbf{exact} results and do not rely
-on large-sample approximations. Under the assumption of conditional
-normality of the errors, the results are as valid for \(n = 5\) as for
-\(n = 500{,}000\).
+These are \textbf{exact} results and do not rely on large-sample
+approximations. Under the assumption of conditional normality of the
+errors, the results are as valid for \(n = 5\) as for \(n = 500{,}000\).
+
+Finally, note that the \(F\)-statistic reported by \texttt{lm()} in R is
+the test of all the coefficients being equal to 0 jointly except for the
+intercept. In modern quantitative social sciences, this test is seldom
+substantively interesting.
 
 \subsection{The agnostic view of the normal linear
 model}\label{the-agnostic-view-of-the-normal-linear-model}
 
 Few people believe errors follow a normal distribution, so why even
-present these results? Unfortunately, most statistical software
-implementations of OLS implicitly assume this when calculating p-values
-for tests or constructing confidence intervals. In R, for example, the
-p-value associated with the \(t\)- and \(F\)-statistics reported by
+present these results? First, most statistical software implementations
+of OLS implicitly assume this when calculating p-values for tests or
+constructing confidence intervals. In R, for example, the p-value
+associated with the \(t\)- and \(F\)-statistics reported by
 \texttt{lm()} relies on the \(t_{n-k-1}\) and \(F_{q,n-k-1}\)
 distributions, respectively (the critical values used to construct
 confidence intervals with \texttt{confint()} use the \(t\) as well).
@@ -9397,26 +9598,28 @@ justification for using the \(t\) or the \(F\) distributions in this
 way. However, there is an ``agnostic'' argument for using the normal
 results. Our tests and confidence intervals depend on estimated standard
 errors, which are noisy (and in some cases downwardly biased) so
-hypothesis tests that treatment them as known will reject too often. The
+hypothesis tests that treat them as known will reject too often. The
 upper-tail critical values of the \(t\) distribution are always larger
 than the equivalent normal critical values. These inflated critical
-values make confidence intervals based on the \(t\) will be wider and
-rejection regions smaller, partially offsetting the noisy and sometimes
-biased standard error estimates. The same argument applies to the \(F\)
-test: critical values based on the upper tail of the \(F_{q,n-k-1}\)
-distribution (after multiplying by \(q\) to put them on the scale as
-\(W\)) are always larger than the same upper tail critical values from
-the \(\chi^2_q\) distribution.
+values make confidence intervals based on the \(t\) wider and rejection
+regions farther from the orogin, partially offsetting the noisy and
+sometimes biased standard error estimates. As
+Theorem~\ref{thm-normal-ols} shows, this fix works exactly under the
+normal model and can still help even when the normal model fails to
+hold. The same argument applies to the \(F\) test: critical values based
+on the upper tail of the \(F_{q,n-k-1}\) distribution (after multiplying
+by \(q\) to put them on the scale as \(W\)) are always larger than the
+same upper tail critical values from the \(\chi^2_q\) distribution.
 
 The second pillar of the agnostic normal model argument is that, as
 \(n\to\infty\), the asymptotic and normal-based inferences will
 converge, so the \emph{ad hoc} adjustment will not matter much for
 medium to large samples. This result holds because the
-\(t_{n-k-1} \indist \N(0, 1)\) and \(q\,F_{q,n-k-1} \indist \chi^2_q\)
-as \(n\to\infty\). For example, if we used the \(F_{q,n-k-1}\) with the
-interaction example where \(q=2\) and we have, say, a sample size of
-\(n = 100\), then the critical value for the F test with
-\(\alpha = 0.05\) is
+\(t_{n-k-1} converges to \N(0, 1)\) and
+\(q\,F_{q,n-k-1} converges to \chi^2_q\) as \(n\to\infty\). For example,
+if we used the \(F_{q,n-k-1}\) with the interaction example where
+\(q=2\) and we have, say, a sample size of \(n = 100\), then the
+critical value for the F test with \(\alpha = 0.05\) is
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -9436,19 +9639,20 @@ for using the normal-based reference distributions is orthogonal to the
 variance estimator being used. No amount of small-sample critical value
 adjustments will save a test where homoskedastic variance estimators are
 used when the errors are truly heteroskedastic. In that case,
-\(T^{\texttt{lm}}\) and \(W^{\texttt{lm}}\) will generally fail converge
-to their asymptotic reference distributions (\(\N(0, 1)\) and
+\(T^{\texttt{lm}}\) and \(W^{\texttt{lm}}\) will generally fail to
+converge to their asymptotic reference distributions (\(\N(0, 1)\) and
 \(\chi^2_q\), respectively) so the size of the tests will be wrong even
 in large samples. There are two choices at play: the variance estimators
 (homoskedastic vs HC variance estimators) and the reference distribution
 (normal vs \(t\)). We can pair HC variance estimators with \(t\) or
-\(F\)-based critical values for a reasonable small-sample adjustment,
-and refinements such as the degrees-of-freedom correction of Imbens and
-Kolesár (2016) can improve upon \(t_{n-k-1}\). Note, though, that there
-are no formal guarantees about this procedure but it still may help with
-finite-sample performance (though in small samples or samples with
-high-leverage observations it will likely still over-reject true null
-hypotheses).
+\(F\)-based critical values for a reasonable small-sample adjustment
+(this is what \texttt{lmtest::coeftest()} and
+\texttt{lmtest::waldtest()} do by default), and refinements such as the
+Bell--McCaffrey degrees-of-freedom correction can improve upon
+\(t_{n-k-1}\). There are no formal guarantees about this procedure, but
+it still may help with finite-sample performance (though in small
+samples or samples with high-leverage observations it may still
+over-reject true null hypotheses).
 
 \section{Summary}\label{summary-7}
 
@@ -9458,20 +9662,24 @@ under a linear regression model. With the linear projection model, OLS
 is consistent for the population linear regression coefficients and is
 asymptotically normal. Under a stronger linear CEF assumption, we can
 show OLS is conditionally unbiased. The variance of the OLS estimator,
-and thus the variance estimator, depends on whether the squared
-projection errors are assumed to be unrelated to the covariates
-(\textbf{homoskedastic}) or possibly related (\textbf{heteroskedastic}).
-With a linear CEF under homoskedasticity, we presented the Gauss-Markov
-theorem, which states that OLS has the lowest variance of any linear and
-unbiased estimator. We also introduced heteroskedastic-consistent
-standard errors that are valid in either case, and showed how to improve
-the basic approach with the HC2 and HC3 corrections to address how
-residuals understate the error variance. Confidence intervals and
-hypothesis tests for individual OLS coefficients are largely the same as
-discussed in Part I of this book, though we showed how to use the Wald
-test to test combinations of coefficients. If we further assume the
-errors are normally distributed, we can derive confidence intervals and
-hypothesis tests that are valid for all sample sizes.
+and thus the variance estimator, depends on whether the conditional
+variance of the errors is assumed to be constant across values of the
+covariates (\textbf{homoskedastic}) or possibly related
+(\textbf{heteroskedastic}). With a linear CEF under homoskedasticity, we
+presented the Gauss-Markov theorem, which states that OLS has the lowest
+variance of any linear and unbiased estimator. We also introduced
+heteroskedasticity-consistent standard errors that are consistent
+whether or not the errors are homoskedastic (at least if units are
+independent), and showed how to improve the basic approach with the HC2
+and HC3 corrections to address how residuals understate the error
+variance. Hypothesis tests and confidence intervals for individual OLS
+coefficients are largely the same as discussed in
+Chapter~\ref{sec-hypothesis-tests} and
+Chapter~\ref{sec-confidence-intervals} of this book, though we showed
+how to use the Wald test to test combinations of coefficients. If we
+further assume the errors are normally distributed, we can derive
+confidence intervals and hypothesis tests that are valid for all sample
+sizes.
 
 A broader theme in the chapter was how some of the normal-model
 reference distribution choices (like the \(t\) or the \(F\)) can be used
@@ -9570,13 +9778,8 @@ Ghosh, Malay, William C. Parr, Kesar Singh, and G. Jogesh Babu. 1984.
 Statistics} 12 (3): 1130--35.
 \url{https://doi.org/10.1214/aos/1176346731}.
 
-\bibitem[\citeproctext]{ref-Hansen22}
-Hansen, Bruce E. 2022a. {``A {Modern Gauss}--{Markov Theorem}.''}
-\emph{Econometrica} 90 (3): 1283--94.
-\url{https://doi.org/10.3982/ECTA19255}.
-
 \bibitem[\citeproctext]{ref-Hansen22b}
-Hansen, Bruce E. 2022b. \emph{Econometrics}. Princeton University Press.
+Hansen, Bruce E. 2022. \emph{Econometrics}. Princeton University Press.
 
 \bibitem[\citeproctext]{ref-Holm79}
 Holm, Sture. 1979. {``A Simple Sequentially Rejective Multiple Test

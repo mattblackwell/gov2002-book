@@ -202,7 +202,7 @@ for (i in seq_along(slopes)) {
 }
 ```
 
-## Model fit
+## Model fit {#sec-model-fit}
 
 We have learned how to use OLS to obtain an estimate of the best linear predictor, but an open question is whether that prediction is any good. Does using $\X_i$ help us predict $Y_i$? To investigate this, we consider two different prediction errors: (1) those using covariates and (2) those that do not. 
 
