@@ -315,7 +315,7 @@ window.Quarto = {
    
   <ul>
   <li><a href="#deriving-the-ols-estimator" id="toc-deriving-the-ols-estimator" class="nav-link active" data-scroll-target="#deriving-the-ols-estimator"><span class="header-section-number">7.1</span> Deriving the OLS estimator</a></li>
-  <li><a href="#model-fit" id="toc-model-fit" class="nav-link" data-scroll-target="#model-fit"><span class="header-section-number">7.2</span> Model fit</a></li>
+  <li><a href="#sec-model-fit" id="toc-sec-model-fit" class="nav-link" data-scroll-target="#sec-model-fit"><span class="header-section-number">7.2</span> Model fit</a></li>
   <li><a href="#matrix-form-of-ols" id="toc-matrix-form-of-ols" class="nav-link" data-scroll-target="#matrix-form-of-ols"><span class="header-section-number">7.3</span> Matrix form of OLS</a>
   <ul class="collapse">
   <li><a href="#sec-rank" id="toc-sec-rank" class="nav-link" data-scroll-target="#sec-rank"><span class="header-section-number">7.3.1</span> Rank, linear independence, and multicollinearity</a></li>
@@ -330,7 +330,7 @@ window.Quarto = {
   <li><a href="#outliers-leverage-points-and-influential-observations" id="toc-outliers-leverage-points-and-influential-observations" class="nav-link" data-scroll-target="#outliers-leverage-points-and-influential-observations"><span class="header-section-number">7.8</span> Outliers, leverage points, and influential observations</a>
   <ul class="collapse">
   <li><a href="#sec-leverage" id="toc-sec-leverage" class="nav-link" data-scroll-target="#sec-leverage"><span class="header-section-number">7.8.1</span> Leverage points</a></li>
-  <li><a href="#outliers-and-leave-one-out-regression" id="toc-outliers-and-leave-one-out-regression" class="nav-link" data-scroll-target="#outliers-and-leave-one-out-regression"><span class="header-section-number">7.8.2</span> Outliers and leave-one-out regression</a></li>
+  <li><a href="#sec-outliers" id="toc-sec-outliers" class="nav-link" data-scroll-target="#sec-outliers"><span class="header-section-number">7.8.2</span> Outliers and leave-one-out regression</a></li>
   <li><a href="#influential-observations" id="toc-influential-observations" class="nav-link" data-scroll-target="#influential-observations"><span class="header-section-number">7.8.3</span> Influential observations</a></li>
   </ul></li>
   <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">7.9</span> Summary</a></li>
@@ -456,8 +456,8 @@ Figure&nbsp;7.2: Different possible lines and their corresponding sum of squared
 </div>
 </div>
 </section>
-<section id="model-fit" class="level2" data-number="7.2">
-<h2 data-number="7.2" class="anchored" data-anchor-id="model-fit"><span class="header-section-number">7.2</span> Model fit</h2>
+<section id="sec-model-fit" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="sec-model-fit"><span class="header-section-number">7.2</span> Model fit</h2>
 <p>We have learned how to use OLS to obtain an estimate of the best linear predictor, but an open question is whether that prediction is any good. Does using <span class="math inline">\(\X_i\)</span> help us predict <span class="math inline">\(Y_i\)</span>? To investigate this, we consider two different prediction errors: (1) those using covariates and (2) those that do not.</p>
 <p>We have already seen the prediction error when using the covariates; it is just the <strong>sum of the squared residuals</strong>, <span class="math display">\[
 SSR = \sum_{i=1}^n (Y_i - \X_{i}'\bhat)^2.
@@ -761,8 +761,8 @@ h_{ii} = \frac{1}{n} + \frac{(X_i - \overline{X})^2}{\sum_{j=1}^n (X_j - \overli
 </ol>
 <p>The third property follows because leverages are the diagonal entries of <span class="math inline">\(\mb{P}_{\Xmat}\)</span>, which sum to <span class="math inline">\(\text{tr}(\mb{P}_{\Xmat}) = k+1\)</span>. So the average leverage is always <span class="math inline">\((k+1)/n\)</span>, which makes <span class="math inline">\(2(k+1)/n\)</span> a natural benchmark for “high” leverage.</p>
 </section>
-<section id="outliers-and-leave-one-out-regression" class="level3" data-number="7.8.2">
-<h3 data-number="7.8.2" class="anchored" data-anchor-id="outliers-and-leave-one-out-regression"><span class="header-section-number">7.8.2</span> Outliers and leave-one-out regression</h3>
+<section id="sec-outliers" class="level3" data-number="7.8.2">
+<h3 data-number="7.8.2" class="anchored" data-anchor-id="sec-outliers"><span class="header-section-number">7.8.2</span> Outliers and leave-one-out regression</h3>
 <p>In the context of OLS, an <strong>outlier</strong> is an observation with a large prediction error for a particular OLS specification. <a href="#fig-outlier" class="quarto-xref">Figure&nbsp;<span>7.6</span></a> shows an example of an outlier. The outlier point here is at <span class="math inline">\((\overline{X}, 7)\)</span> and so has leverage <span class="math inline">\(h_{ii} = 1/n \approx 0.01\)</span>.</p>
 <div class="cell">
 <div class="cell-output-display">
